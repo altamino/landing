@@ -10,8 +10,8 @@
       "bundleIdentifier": "com.narvii.master",
       "developerName": "shaderw0lf",
       "localizedDescription": "Mod to interract with AltAmino, open-source project that revives Amino, social network made by Narvii and owned by Medialab. Bug fixes included!\n\nCheck out sources:\nhttps://github.com/altamino",
-      "version": "14.11.2026",
-      "versionDate": "2026-11-14T11:36:00+02:00",
+      "version": "2026.11.23",
+      "versionDate": "2026-11-23T11:36:00+02:00",
       "versionDescription": "Various bug fixes plus new features.",
       "downloadURL": "https://altamino.top/app/ipa/latest",
       "subtitle": "Mod to interact with AltAmino servers.",
@@ -19,6 +19,21 @@
       "tintColor": "000000",
       "size": 80000000
     }, 
+    {
+          "beta": true,
+          "name": "AltAmino [DEV]",
+          "bundleIdentifier": "com.narvii.master",
+          "developerName": "shaderw0lf",
+          "localizedDescription": "Mod to interract with AltAmino, open-source project that revives Amino, social network made by Narvii and owned by Medialab. Bug fixes included!\n\nCheck out sources:\nhttps://github.com/altamino",
+          "version": "2026.11.23",
+          "versionDate": "2026-11-23T11:36:00+02:00",
+          "versionDescription": "Various bug fixes plus new features.",
+          "downloadURL": "https://altamino.top/app/ipa/latest/dev",
+          "subtitle": "Mod to interact with AltAmino servers.",
+          "iconURL": "https://altamino.top/static/images/altamino.png",
+          "tintColor": "000000",
+          "size": 80000000
+        }, 
     {
       "beta": false,
       "name": "AltTeam",
