@@ -20,3 +20,9 @@
 /src/websocket https://github.com/altamino/websocket
 /src/landing https://github.com/altamino/landing
 /src/apps https://github.com/altamino/apps
+
+# AltAmino dynamic permalinks (ACM previews)
+/c/* https://service.altamino.top/c/:splat 302
+/p/* https://service.altamino.top/p/:splat 302
+/u/* https://service.altamino.top/u/:splat 302
+/web/* https://service.altamino.top/web/:splat 302
