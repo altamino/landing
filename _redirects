@@ -11,9 +11,15 @@
 
 /boosty https://boosty.to/altamino
 
-/help https://support.altamino.top 
-/support https://support.altamino.top 
-/feedback https://support.altamino.top 
+# SPA routes (keep the existing clean URLs)
+/altapp /index.html 200
+/privacy /index.html 200
+/tos /index.html 200
+/child-safety /index.html 200
+
+/help https://support.altamino.top
+/support https://support.altamino.top
+/feedback https://support.altamino.top
 
 /src/api https://github.com/altamino/api
 /src/ws https://github.com/altamino/websocket
