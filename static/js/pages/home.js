@@ -81,7 +81,7 @@ window.AltTeamPages["home"] = [
     "                <div class=\"col-4 flex-columned\">",
     "                    <span class=\"iconify\" data-icon=\"mdi:apple\" data-height=\"96\"></span>",
     "                    <h3 class=\"text-centered\">iOS/iPadOS</h3>",
-    "                    <span class=\"tag is-small\">2026.11.23</a>",
+    "                    <span class=\"tag is-small\">2026.12.03</a>",
     "                </div>",
     "                <div class=\"col-8 mobile-centered\">",
     "                    <p><b>Using TrollStore:</b></p>",
