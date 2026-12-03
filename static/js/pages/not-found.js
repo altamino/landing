@@ -1,35 +1,33 @@
-window.AltTeamPages = window.AltTeamPages || {};
-window.AltTeamPages["not-found"] = [
-    "",
-    "",
-    "    <!-- Primary Page Layout",
-    "        –––––––––––––––––––––––––––––––––––––––––––––––––– -->",
-    "    <nav class=\"tabs is-full sticky-menu\" id=\"need-focusing\">",
-    "        <a href=\"/discord\">Discord</a>",
-    "        <a href=\"/github\">GitHub</a>",
-    "        <a href=\"/boosty\">Boosty</a>",
-    "        <a href=\"/tg\">Telegram</a>",
-    "    </nav>",
-    "    <div class=\"stars-background\" id=\"need-focusing\">",
-    "        <div id='stars'></div>",
-    "        <div id='stars2'></div>",
-    "        <div id='stars3'></div>",
-    "    </div>",
-    "    <div class=\"container\" id=\"need-focusing\">",
-    "        <div class=\"row\">",
-    "            <div class=\"col focused-in-center background-1 header\">",
-    "                <div id=\"altamino-banner\">",
-    "                    <h1>404 Not Found</h1>",
-    "                    <p>Let us move you to our main page...</p>",
-    "                </div>",
-    "            </div>",
-    "        </div>",
-    "    </div>",
-    "",
-    "    <!-- Redirect script",
-    "        –––––––––––––––––––––––––––––––––––––––––––––––––– -->",
-    "    ",
-    "",
-    "    <!-- End Document",
-    "        –––––––––––––––––––––––––––––––––––––––––––––––––– -->",
-].join("\n");
+(function () {
+  "use strict";
+
+  window.AltTeamPages = window.AltTeamPages || {};
+
+  window.AltTeamPages["not-found"] = {
+    view: function () {
+      return window.m("div", [
+        window.m("nav.tabs.is-full.sticky-menu#need-focusing", [
+          window.m("a", { href: "/discord" }, "Discord"),
+          window.m("a", { href: "/github" }, "GitHub"),
+          window.m("a", { href: "/boosty" }, "Boosty"),
+          window.m("a", { href: "/tg" }, "Telegram")
+        ]),
+        window.m("div.stars-background#need-focusing", [
+          window.m("div#stars"),
+          window.m("div#stars2"),
+          window.m("div#stars3")
+        ]),
+        window.m("div.container#need-focusing", [
+          window.m("div.row", [
+            window.m("div.col.focused-in-center.background-1.header", [
+              window.m("div#altamino-banner", [
+                window.m("h1", "404 Not Found"),
+                window.m("p", "Let us move you to our main page...")
+              ])
+            ])
+          ])
+        ])
+      ]);
+    }
+  };
+}());

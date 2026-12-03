@@ -59,29 +59,31 @@
   var themeColorMeta = document.querySelector('meta[name="theme-color"]');
   var tileColorMeta = document.querySelector('meta[name="msapplication-TileColor"]');
 
-  window.AltTeamApp.updateMetadata = function (pageName) {
-    var metadata = routeMetadata[pageName];
-    if (!metadata) return;
+  window.AltTeamApp.Metadata = {
+    update: function (pageName) {
+      var metadata = routeMetadata[pageName];
+      if (!metadata) return;
 
-    document.title = metadata.title;
-    if (descriptionMeta) descriptionMeta.setAttribute("content", metadata.description);
-    if (canonicalLink) {
-      canonicalLink.setAttribute("href", metadata.canonical);
-      if (metadata.canonicalClass) {
-        canonicalLink.setAttribute("class", "canonical");
-        canonicalLink.removeAttribute("rel");
-      } else {
-        canonicalLink.setAttribute("rel", "canonical");
-        canonicalLink.removeAttribute("class");
+      document.title = metadata.title;
+      if (descriptionMeta) descriptionMeta.setAttribute("content", metadata.description);
+      if (canonicalLink) {
+        canonicalLink.setAttribute("href", metadata.canonical);
+        if (metadata.canonicalClass) {
+          canonicalLink.setAttribute("class", "canonical");
+          canonicalLink.removeAttribute("rel");
+        } else {
+          canonicalLink.setAttribute("rel", "canonical");
+          canonicalLink.removeAttribute("class");
+        }
       }
-    }
-    if (themeColorMeta) themeColorMeta.setAttribute("content", metadata.themeColor);
-    if (tileColorMeta) {
-      if (metadata.tileColor) {
-        tileColorMeta.setAttribute("content", metadata.tileColor);
-        if (!tileColorMeta.parentNode) document.head.appendChild(tileColorMeta);
-      } else if (tileColorMeta.parentNode) {
-        tileColorMeta.remove();
+      if (themeColorMeta) themeColorMeta.setAttribute("content", metadata.themeColor);
+      if (tileColorMeta) {
+        if (metadata.tileColor) {
+          tileColorMeta.setAttribute("content", metadata.tileColor);
+          if (!tileColorMeta.parentNode) document.head.appendChild(tileColorMeta);
+        } else if (tileColorMeta.parentNode) {
+          tileColorMeta.remove();
+        }
       }
     }
   };

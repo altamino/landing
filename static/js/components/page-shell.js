@@ -7,12 +7,16 @@
     return {
       oncreate: function (vnode) {
         vnode.state.active = true;
-        window.AltTeamApp.updateMetadata(pageName);
-        window.AltTeamApp.scrollToCurrentTarget();
-        window.AltTeamApp.scanIcons();
+        window.AltTeamApp.Metadata.update(pageName);
+        window.AltTeamApp.Scroll.toTarget();
+        window.AltTeamApp.Scroll.scanIcons();
 
         if (pageName === "altapp") {
-          window.AltTeamApp.loadLatestRelease(vnode);
+          window.AltTeamApp.ReleaseTracker.fetch(vnode);
+        } else if (pageName === "home") {
+          if (window.AltTeamApp.AltAminoReleaseTracker) {
+            window.AltTeamApp.AltAminoReleaseTracker.fetch(vnode);
+          }
         } else if (pageName === "not-found") {
           vnode.state.redirectTimer = window.setTimeout(function () {
             if (vnode.state.active) window.AltTeamApp.navigate("/");
@@ -24,12 +28,12 @@
         if (vnode.state.redirectTimer) window.clearTimeout(vnode.state.redirectTimer);
       },
       view: function () {
-        var template = window.AltTeamPages[pageName];
-        if (!template) {
-          console.error("Missing page template:", pageName);
+        var pageComp = window.AltTeamPages[pageName];
+        if (!pageComp) {
+          console.error("Missing page component:", pageName);
           return window.m("div", "Page not found");
         }
-        return window.m.trust(template);
+        return window.m(pageComp);
       }
     };
   };

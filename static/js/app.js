@@ -11,7 +11,7 @@
     window.m.route.set(path);
   };
 
-  window.AltTeamApp.interceptInternalLinks();
+  window.AltTeamApp.Navigation.init();
   window.m.route.prefix = "";
   window.m.route(document.body, "/", {
     "/": window.AltTeamApp.createPage("home"),
