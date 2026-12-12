@@ -6,8 +6,8 @@
   var routeMetadata = {
     home: {
       title: "AltAmino - Alternative server for Aminoapps",
-      description: "AltAmino is alternative server for Amino app that was closed in December 2025. This project exist as attempt to allow users to explore app, feel the vibe, find friends and etc. Open source!",
-      canonical: "https://altamino.top",
+      description: "AltAmino is an independent, open-source project inspired by Amino, offering a social app for communities, fandoms and connecting with people who share your interests.",
+      canonical: "https://altamino.top/",
       canonicalClass: false,
       themeColor: "#ffffff",
       tileColor: "#fce5fd"
@@ -15,8 +15,8 @@
     altapp: {
       title: "AltTeam - Creator & Volunteer Tools for AltAmino",
       description: "AltTeam is the official utility app for community editors, volunteers, and developers within the AltAmino ecosystem. Manage communities, submit reports, and help us build.",
-      canonical: "https://altamino.top/team",
-      canonicalClass: true,
+      canonical: "https://altamino.top/altapp",
+      canonicalClass: false,
       themeColor: "#ffffff",
       tileColor: "#fce5fd"
     },
@@ -46,8 +46,8 @@
     },
     "not-found": {
       title: "404 Not Found / AltAmino - Alternative server for Aminoapps",
-      description: "AltAmino is alternative server for Amino app that was closed in December 2025. This project exist as attempt to allow users to explore app, feel the vibe, find friends and etc. Open source!",
-      canonical: "https://altamino.top",
+      description: "AltAmino is an independent, open-source project inspired by Amino, offering a social app for communities, fandoms and connecting with people who share your interests.",
+      canonical: "https://altamino.top/",
       canonicalClass: false,
       themeColor: "#ffffff",
       tileColor: "#fce5fd"
@@ -59,16 +59,43 @@
   var themeColorMeta = document.querySelector('meta[name="theme-color"]');
   var tileColorMeta = document.querySelector('meta[name="msapplication-TileColor"]');
 
+  var homeStructuredData = document.getElementById("altamino-structured-data");
+  var robotsMeta = document.querySelector('meta[name="robots"]');
+
+  function setSocial(property, value) {
+    var tag = document.querySelector('meta[property="' + property + '"]');
+    if (tag) tag.setAttribute("content", value);
+  }
+
   window.AltTeamApp.Metadata = {
     update: function (pageName) {
       var metadata = routeMetadata[pageName];
       if (!metadata) return;
 
+      var isHome = pageName === "home";
+      var isNotFound = pageName === "not-found";
+      if (homeStructuredData) {
+        if (isHome && !homeStructuredData.parentNode) document.head.appendChild(homeStructuredData);
+        if (!isHome && homeStructuredData.parentNode) homeStructuredData.remove();
+      }
+      if (isNotFound) {
+        if (!robotsMeta) {
+          robotsMeta = document.createElement("meta");
+          robotsMeta.setAttribute("name", "robots");
+        }
+        robotsMeta.setAttribute("content", "noindex");
+        if (!robotsMeta.parentNode) document.head.appendChild(robotsMeta);
+      } else if (robotsMeta && robotsMeta.parentNode) {
+        robotsMeta.remove();
+      }
+      setSocial("og:title", isHome ? "AltAmino — Explore & Connect" : metadata.title);
+      setSocial("og:description", metadata.description);
+      setSocial("og:url", metadata.canonical);
       document.title = metadata.title;
       if (descriptionMeta) descriptionMeta.setAttribute("content", metadata.description);
       if (canonicalLink) {
         canonicalLink.setAttribute("href", metadata.canonical);
-        if (metadata.canonicalClass) {
+        if (metadata.canonicalClass || isNotFound) {
           canonicalLink.setAttribute("class", "canonical");
           canonicalLink.removeAttribute("rel");
         } else {
