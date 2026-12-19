@@ -25,3 +25,17 @@
   .legal-section h2 { font-size: 2rem; }
 }
 @media (prefers-reduced-motion: reduce) { .legal-content * { animation: none; } }
+
+/* Install page tabs */
+.install-tab { display: none; }
+.install-tab.active { display: block; }
+.platform-tab { display: none; }
+.platform-tab.active { display: block; }
+.ios-method-tab { display: none; }
+.ios-method-tab.active { display: block; }
+
+/* iOS method tabs: scroll horizontally on small screens instead of wrapping/overflowing */
+.ios-tabs { overflow-x: auto; white-space: nowrap; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+.ios-tabs::-webkit-scrollbar { display: none; }
+.ios-tabs .tab-link { display: inline-block; }
+.ios-tabs a.active { color: var(--color-primary); }

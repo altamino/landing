@@ -1,7 +1,7 @@
 (function () {
   "use strict";
 
-  var SPA_PATHS = new Set(["/", "/altapp", "/privacy", "/tos", "/child-safety"]);
+  var SPA_PATHS = new Set(["/", "/install", "/altapp", "/privacy", "/tos", "/child-safety"]);
 
   window.AltTeamApp = window.AltTeamApp || {};
   window.AltTeamApp.isSpaPath = function (pathname) {
@@ -15,6 +15,7 @@
   window.m.route.prefix = "";
   window.m.route(document.body, "/", {
     "/": window.AltTeamApp.createPage("home"),
+    "/install": window.AltTeamApp.createPage("install"),
     "/altapp": window.AltTeamApp.createPage("altapp"),
     "/privacy": window.AltTeamApp.createPage("privacy"),
     "/tos": window.AltTeamApp.createPage("tos"),

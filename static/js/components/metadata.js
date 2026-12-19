@@ -12,6 +12,14 @@
       themeColor: "#ffffff",
       tileColor: "#fce5fd"
     },
+    install: {
+      title: "Install AltAmino - Alternative server for Aminoapps",
+      description: "Step-by-step installation instructions for AltAmino on Android, iOS and iPadOS.",
+      canonical: "https://altamino.top/install",
+      canonicalClass: false,
+      themeColor: "#ffffff",
+      tileColor: "#fce5fd"
+    },
     altapp: {
       title: "AltTeam - Creator & Volunteer Tools for AltAmino",
       description: "AltTeam is the official utility app for community editors, volunteers, and developers within the AltAmino ecosystem. Manage communities, submit reports, and help us build.",

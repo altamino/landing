@@ -17,6 +17,10 @@
           if (window.AltTeamApp.AltAminoReleaseTracker) {
             window.AltTeamApp.AltAminoReleaseTracker.fetch(vnode);
           }
+        } else if (pageName === "install") {
+          if (window.AltTeamApp.AltAminoReleaseTracker) {
+            window.AltTeamApp.AltAminoReleaseTracker.fetch(vnode);
+          }
         } else if (pageName === "not-found") {
           vnode.state.redirectTimer = window.setTimeout(function () {
             if (vnode.state.active) window.AltTeamApp.navigate("/");

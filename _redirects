@@ -12,6 +12,7 @@
 /boosty https://boosty.to/altamino
 
 # SPA routes (keep the existing clean URLs)
+/install /index.html 200
 /altapp /index.html 200
 /privacy /index.html 200
 /tos /index.html 200
