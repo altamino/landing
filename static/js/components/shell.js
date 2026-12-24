@@ -48,19 +48,19 @@
                         }, "Install"),
                         window.m("span", " | "),
                         window.m("a", {
-                            href: "https://github.com/altamino"
+                            href: "/github"
                         }, "GitHub"),
                         window.m("a", {
-                            href: "https://t.me/altamino"
+                            href: "/tg"
                         }, "Telegram"),
                         window.m("a", {
                             href: "/discord"
                         }, "Discord"),
                         window.m("a", {
-                            href: "https://boosty.to/altamino"
+                            href: "/boosty"
                         }, "Boosty"),
                         window.m("a", {
-                            href: "https://reddit.com/r/altamino"
+                            href: "/reddit"
                         }, "Reddit")
                     ]),
                     window.m("div", {

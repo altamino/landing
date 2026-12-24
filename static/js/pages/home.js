@@ -22,7 +22,7 @@
                                     class: "button primary"
                                 }, "Install client"),
                                 window.m("a", {
-                                    href: "https://github.com/altamino",
+                                    href: "/github",
                                     class: "button"
                                 }, "Check out code")
                             ])

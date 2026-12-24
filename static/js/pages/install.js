@@ -232,7 +232,7 @@
 
         '      <footer class="legal-footer">',
         '        <p>Questions? <a href="mailto:legal@support.altamino.top">legal@support.altamino.top</a> or <a href="https://support.altamino.top">support portal</a>.</p>',
-        '        <p><a href="/">Home</a> <a href="/install">Install</a> <span>|</span> <a href="https://github.com/altamino">GitHub</a> <a href="https://t.me/altamino">Telegram</a> <a href="/discord">Discord</a> <a href="https://boosty.to/altamino">Boosty</a> <a href="https://reddit.com/r/altamino">Reddit</a>',
+        '        <p><a href="/">Home</a> <a href="/install">Install</a> <span>|</span> <a href="/github">GitHub</a> <a href="/tg">Telegram</a> <a href="/discord">Discord</a> <a href="/boosty">Boosty</a> <a href="/reddit">Reddit</a>',
         '      </footer>',
         '    </main>',
         '  </div>'
