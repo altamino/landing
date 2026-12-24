@@ -2,6 +2,7 @@
 /app/ipa/latest/dev https://github.com/altamino/apps/releases/download/2026.12.03/AltAmino.DEV.ipa
 /app/apk/latest https://github.com/altamino/apps/releases/download/2026.11.23/AltAmino.apk
 /github https://github.com/altamino
+/discord http://discord.gg/Gb2NuekyB9 301
 
 /repo/altstore /repo/altstore.json 200
 /repo/scarlet /repo/scarlet.json 200
@@ -13,10 +14,15 @@
 
 # SPA routes (keep the existing clean URLs)
 /install /index.html 200
-/altapp /index.html 200
 /privacy /index.html 200
 /tos /index.html 200
 /child-safety /index.html 200
+
+# SPA routes with trailing slash (in case force-trailing-slash was used before)
+/install/ /index.html 200
+/privacy/ /index.html 200
+/tos/ /index.html 200
+/child-safety/ /index.html 200
 
 /help https://support.altamino.top
 /support https://support.altamino.top

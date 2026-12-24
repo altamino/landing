@@ -4,7 +4,7 @@
 
 This is a Mithril.js single-page application that can be hosted on Cloudflare Pages or Cloudflare Workers.
 
-The public routes remain `/`, `/altapp`, `/privacy`, `/tos`, and `/child-safety`. Cloudflare rewrites those routes to the shared `index.html` shell in `_redirects`; unknown paths use `404.html`.
+The public routes remain `/`, `/install`, `/privacy`, `/tos`, and `/child-safety`. `/discord` redirects to the Discord invite. Cloudflare rewrites those routes to the shared `index.html` shell in `_redirects`; unknown paths use `404.html`.
 
 For local development, run `npx serve -s . -l 3000`. The `-s` option enables the SPA fallback required for direct navigation to clean routes.
 
