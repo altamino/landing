@@ -13,16 +13,16 @@
 /boosty https://boosty.to/altamino
 
 # SPA routes (keep the existing clean URLs)
-/install /index.html 200
-/privacy /index.html 200
-/tos /index.html 200
-/child-safety /index.html 200
+/install / 200
+/privacy / 200
+/tos / 200
+/child-safety / 200
 
 # SPA routes with trailing slash (in case force-trailing-slash was used before)
-/install/ /index.html 200
-/privacy/ /index.html 200
-/tos/ /index.html 200
-/child-safety/ /index.html 200
+/install/ / 200
+/privacy/ / 200
+/tos/ / 200
+/child-safety/ / 200
 
 /help https://support.altamino.top
 /support https://support.altamino.top
